@@ -1,8 +1,5 @@
 """Read-only endpoints for the shared transaction-category catalogue."""
 
-# TODO: Seed the built-in categories through a migration/data migration. If
-# categories become editable, add admin-only writes and protect referenced rows.
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session

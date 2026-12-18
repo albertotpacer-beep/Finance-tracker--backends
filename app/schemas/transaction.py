@@ -18,12 +18,10 @@ from app.models.enums import CategoryId, PaymentMethod, TransactionType
 
 
 class TransactionCreate(BaseModel):
-    # Account that owns the transaction.
-    user_id: int
     # Frontend transaction identifier, such as "tx_1".
-    id: str
+    id: str | None = Field(default=None, min_length=1, max_length=64)
     # Merchant or transaction description.
-    name: str
+    name: str = Field(min_length=1, max_length=120)
     # Positive amount; type indicates income versus expense.
     amount: Decimal = Field(gt=0)
     # Either income or expense.
@@ -40,7 +38,7 @@ class TransactionCreate(BaseModel):
 
 class TransactionUpdate(BaseModel):
     # Optional values; provide only the fields to change.
-    name: str | None = None
+    name: str | None = Field(default=None, min_length=1, max_length=120)
     amount: Decimal | None = Field(default=None, gt=0)
     type: TransactionType | None = None
     category_id: CategoryId | None = None
@@ -50,6 +48,9 @@ class TransactionUpdate(BaseModel):
 
 
 class TransactionRead(TransactionCreate):
+    # The response always identifies the owner and frontend transaction ID.
+    user_id: int
+    id: str
     # Timestamp when the transaction record was created.
     created_at: datetime
 
